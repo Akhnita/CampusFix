@@ -2,11 +2,18 @@
 const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const path = require("path");
+const fs = require("fs");
+
+// Use a custom database path on hosting, or local path during development
+const databasePath =
+    process.env.DATABASE_PATH ||
+    path.join(__dirname, "database", "campusfix.db");
+
+// Create the database folder automatically
+fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
 // Connect database
-const db = new Database(
-    path.join(__dirname, "database", "campusfix.db")
-);
+const db = new Database(databasePath);
 
 // STUDENTS TABLE
 db.exec(`
@@ -47,26 +54,37 @@ db.exec(`
     );
 `);
 
-// CREATE DEFAULT ADMIN ACCOUNT
-const adminEmail = "admin@campusfix.com";
+// Default admin credentials for local development only.
+// On hosting, credentials must be supplied as environment variables.
+const isProduction = process.env.NODE_ENV === "production";
 
-const existingAdmin = db.prepare(
-    "SELECT id FROM admins WHERE email = ?"
-).get(adminEmail);
+const adminName = process.env.ADMIN_NAME || "CampusFix Admin";
+const adminEmail = process.env.ADMIN_EMAIL ||
+    (isProduction ? null : "admin@campusfix.com");
+const adminPassword = process.env.ADMIN_PASSWORD ||
+    (isProduction ? null : "Admin@123");
 
-if (!existingAdmin) {
-    const hashedPassword = bcrypt.hashSync("Admin@123", 10);
-
-    db.prepare(`
-        INSERT INTO admins (name, email, password)
-        VALUES (?, ?, ?)
-    `).run(
-        "CampusFix Admin",
-        adminEmail,
-        hashedPassword
+if (isProduction && (!adminEmail || !adminPassword)) {
+    throw new Error(
+        "ADMIN_EMAIL and ADMIN_PASSWORD must be configured in production."
     );
+}
 
-    console.log("Default admin account created!");
+if (adminEmail && adminPassword) {
+    const existingAdmin = db.prepare(
+        "SELECT id FROM admins WHERE email = ?"
+    ).get(adminEmail);
+
+    if (!existingAdmin) {
+        const hashedPassword = bcrypt.hashSync(adminPassword, 10);
+
+        db.prepare(`
+            INSERT INTO admins (name, email, password)
+            VALUES (?, ?, ?)
+        `).run(adminName, adminEmail, hashedPassword);
+
+        console.log("Initial admin account created.");
+    }
 }
 
 console.log("CampusFix database connected successfully!");
