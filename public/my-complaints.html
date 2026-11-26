@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFix - My Complaints</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263445;
+        }
+
+        .navbar {
+            background: #234e70;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #234e70;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #687789;
+        }
+
+        .complaints-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+            border-left: 5px solid #234e70;
+        }
+
+        .complaint-card h3 {
+            color: #234e70;
+            margin-top: 0;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e8f1f8;
+            color: #234e70;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .description {
+            color: #586575;
+            line-height: 1.6;
+            margin: 18px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff1cc;
+            color: #9a6700;
+        }
+
+        .in-progress {
+            background: #dceeff;
+            color: #155c9a;
+        }
+
+        .resolved {
+            background: #d9f5e4;
+            color: #18733b;
+        }
+
+        .date {
+            color: #8993a0;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .empty a {
+            color: #234e70;
+            font-weight: bold;
+        }
+
+        #message {
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #234e70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+
+    <script src="/js/my-complaints.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusFix</h2>
+        <a href="/dashboard.html">Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>My Complaints</h1>
+            <p>Track and manage all your campus complaints.</p>
+        </div>
+
+        <p id="message"></p>
+
+        <div id="complaintsList" class="complaints-list">
+            Loading complaints...
+        </div>
+
+        <a href="/complaint.html" class="back-link">
+            + Submit New Complaint
+        </a>
+
+    </main>
+
+</body>
+</html>

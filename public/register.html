@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CampusFix</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <a href="index.html" class="brand">Campus<span>Fix</span></a>
+
+            <div class="welcome-text">
+                <h1>Join CampusFix!</h1>
+                <p>Create your student account and help make your campus better.</p>
+            </div>
+
+            <div class="illustration">🎓</div>
+
+            <p class="bottom-text">
+                Your voice matters. Every issue deserves a solution.
+            </p>
+        </div>
+
+        <div class="auth-right">
+
+            <div class="form-box register-box">
+
+                <h2>Create Account</h2>
+                <p class="subtitle">Register as a student</p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roll">College Roll Number</label>
+                        <input type="text" id="roll"
+                            placeholder="Enter your roll number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="ECE">Electronics</option>
+                            <option value="ME">Mechanical</option>
+                            <option value="CE">Civil</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                            placeholder="Create a password" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                            placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Create Account
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <a href="login.html">Login Here</a>
+                </p>
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

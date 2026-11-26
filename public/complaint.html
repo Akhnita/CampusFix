@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFix - Submit Complaint</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f3f6fb;
+        }
+
+        .navbar {
+            background: #234e70;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #234e70;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Image Upload Box */
+        .upload-box {
+            border: 2px dashed #9bb3c8;
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .upload-box:hover {
+            border-color: #234e70;
+            background: #f1f7fc;
+        }
+
+        .upload-box p {
+            color: #52677a;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        /* Hide Default File Button */
+        .upload-box input[type="file"] {
+            display: none;
+        }
+
+        /* Custom Choose Image Button */
+        .custom-upload-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin: 14px auto 5px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #234e70, #376b91);
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(35, 78, 112, 0.18);
+        }
+
+        .custom-upload-button:hover {
+            background: #183b57;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(35, 78, 112, 0.25);
+        }
+
+        .upload-icon {
+            font-size: 18px;
+        }
+
+        #imagePreview {
+            display: none;
+            max-width: 100%;
+            max-height: 220px;
+            margin: 18px auto 0;
+            border: 3px solid #dce8f2;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        #removeImage {
+            display: none;
+            width: auto;
+            margin: 10px auto 0;
+            padding: 8px 18px;
+            background: #dc3545;
+            font-size: 13px;
+        }
+
+        #removeImage:hover {
+            background: #b52a37;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #234e70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #183b57;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #234e70;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+
+    <script src="/js/complaint.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusFix</h2>
+        <a href="/dashboard.html">Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Submit a Complaint</h1>
+
+        <p class="subtitle">
+            Tell us about the problem in your campus.
+            You can also attach a photo as proof.
+        </p>
+
+        <form id="complaintForm">
+
+            <label for="title">Complaint Title</label>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Example: Hostel Fan Not Working"
+                required
+            >
+
+            <label for="category">Select Category</label>
+
+            <select id="category" required>
+                <option value="">Choose Category</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Water">Water Supply</option>
+                <option value="Wi-Fi">Wi-Fi / Internet</option>
+                <option value="Cleanliness">Cleanliness</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Complaint Description</label>
+
+            <textarea
+                id="description"
+                rows="5"
+                placeholder="Explain your problem here..."
+                required
+            ></textarea>
+
+            <label for="image">Attach Complaint Image (Optional)</label>
+
+            <div class="upload-box">
+
+                <p>📷 Upload a photo of your campus issue</p>
+
+                <p>Supported formats: JPG, JPEG, PNG, WEBP. Maximum 5 MB.</p>
+
+                <input
+                    type="file"
+                    id="image"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <label for="image" class="custom-upload-button">
+                    <span class="upload-icon">📤</span>
+                    Choose Image
+                </label>
+
+                <img
+                    id="imagePreview"
+                    alt="Selected complaint image preview"
+                >
+
+                <button type="button" id="removeImage">
+                    Remove Image
+                </button>
+
+            </div>
+
+            <button type="submit" id="submitButton">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <a href="/dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

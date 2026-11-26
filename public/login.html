@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFix</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <a href="index.html" class="brand">Campus<span>Fix</span></a>
+
+            <div class="welcome-text">
+                <h1>Welcome Back!</h1>
+                <p>Sign in to report campus issues and track their progress.</p>
+            </div>
+
+            <div class="illustration">🏫</div>
+
+            <p class="bottom-text">
+                Making campus life better, one solution at a time.
+            </p>
+        </div>
+
+        <div class="auth-right">
+
+            <div class="form-box">
+                <h2>Student Login</h2>
+                <p class="subtitle">Enter your details to continue</p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Login
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/auth.js" defer></script>
+</body>
+</html>
